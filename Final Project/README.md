@@ -1,4 +1,4 @@
-# TULIS_DI_SINI: nama aplikasi
+# VocaPlay
 
 > Baca `SOAL.md` dulu. Proposal dan Laporan Akhir dikumpulkan di Classroom (bukan di repo). Ganti semua `TULIS_DI_SINI` di berkas ini dan berkas catatan lain. Berkas yang masih memuat
 > `TULIS_DI_SINI` dianggap belum diisi.
@@ -11,21 +11,21 @@
 
 | Nama | NRP | Akun GitHub |
 |---|---|---|
-| TULIS_DI_SINI | | |
-| | | |
-| | | |
+| Muhammad Irsyad Prihasto | 5025251185 | irsyadprihasto |
+| Yudhistira Eka Pratama | 5025251136 | Yep-Py |
+| Vijvika Nala Sanuratri | 5025251214 | VijvikaNala |
 
 ## Ide dan pembeda
 
-- Ide dalam satu kalimat: TULIS_DI_SINI
-- Apa yang membuatnya berbeda dari aplikasi serupa lain: TULIS_DI_SINI
+- Ide dalam satu kalimat: Aplikasi pembelajaran Bahasa Inggris untuk siswa SD kelas 1–3 yang membantu mengenali kosakata dan memahami pengucapannya melalui latihan interaktif.
+- Apa yang membuatnya berbeda dari aplikasi serupa lain: Menggabungkan latihan pilihan ganda, melengkapi kata, dan mengenali kosakata melalui audio dalam satu aplikasi desktop yang disesuaikan dengan jenjang kelas.
 
 ## Untuk guru
 
-- Mata pelajaran dan jenjang: TULIS_DI_SINI
-- Tujuan belajar: TULIS_DI_SINI
-- Cakupan materi (dan sumber rujukannya): TULIS_DI_SINI
-- Cara menjalankan dan memakai: TULIS_DI_SINI
+- Mata pelajaran dan jenjang: Bahasa Inggris untuk siswa SD kelas 1–3.
+- Tujuan belajar: Membantu siswa mengenali kosakata Bahasa Inggris sederhana, memahami arti kata, dan mengidentifikasi pengucapan kata melalui audio.
+- Cakupan materi (dan sumber rujukannya): Kosakata dasar Bahasa Inggris yang dekat dengan kehidupan sehari-hari siswa, seperti warna, angka, buah, hewan, anggota tubuh, keluarga, dan benda-benda di lingkungan sekolah. Materi disusun dalam tiga level latihan sesuai jenjang kemampuan siswa. Sumber materi akan dicantumkan berdasarkan buku pelajaran Bahasa Inggris SD dan referensi pembelajaran yang akan digunakan.
+- Cara menjalankan dan memakai: Guru menjalankan aplikasi VocaPlay pada komputer Windows. Siswa memilih kelas 1, 2, atau 3, kemudian memilih level latihan yang tersedia. Siswa mengerjakan soal pilihan ganda, melengkapi kata, atau mengenali kosakata melalui audio. Setelah menjawab, aplikasi menampilkan hasil dan penjelasan. Di akhir latihan, siswa dapat melihat skor dan progres belajarnya.
 
 ## Rancangan
 
@@ -41,7 +41,13 @@ classDiagram
     Induk <|-- TurunanB
 ```
 
-TULIS_DI_SINI
+Aplikasi VocaPlay menggunakan pemisahan antara proyek Logika dan proyek Aplikasi. Proyek Logika berisi kelas-kelas yang mengatur soal, kosakata, level latihan, serta progres belajar. Sementara itu, proyek Aplikasi menggunakan Windows Forms untuk menampilkan antarmuka dan menghubungkan interaksi pengguna dengan logika aplikasi.
+
+Kelas Tantangan menjadi abstract class yang memiliki tiga turunan, yaitu PilihanGanda, IsianKata, dan TebakAudio. Ketiganya memiliki cara pemeriksaan jawaban masing-masing. Kelas LevelKuis mengelola kumpulan tantangan, sedangkan Kosakata menyimpan informasi kata, arti, serta lokasi file gambar dan audio.
+
+Pengelolaan progres dilakukan oleh PengelolaProgres dengan bantuan interface IPenyimpanan. Interface tersebut memiliki dua implementasi, yaitu PenyimpananBerkas untuk penyimpanan permanen dan PenyimpananMemori untuk penyimpanan sementara. Ketergantungan penyimpanan diberikan melalui constructor (Dependency Injection).
+
+Event digunakan untuk memberi tahu perubahan skor dan penyelesaian level agar tampilan aplikasi dapat diperbarui.
 
 ## Cara menjalankan (untuk pengembang)
 
