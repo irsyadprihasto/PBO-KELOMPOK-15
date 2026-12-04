@@ -27,8 +27,29 @@ public class PenyimpananJson : IPenyimpananProgres
             Directory.CreateDirectory(folder);
     }
 
-    public void Simpan(ProgresBelajar progres) => throw new NotImplementedException();
-    public ProgresBelajar Muat() => throw new NotImplementedException();
+    public void Simpan(ProgresBelajar progres)
+    {
+        if (progres == null)
+            throw new ArgumentNullException(nameof(progres));
+
+        File.WriteAllText(_jalur, JsonSerializer.Serialize(progres, _opsiJson));
+    }
+
+    public ProgresBelajar Muat()
+    {
+        if (!File.Exists(_jalur))
+            throw new ProgresTidakDitemukanException($"File progres tidak ditemukan di '{_jalur}'.");
+
+        try
+        {
+            return JsonSerializer.Deserialize<ProgresBelajar>(File.ReadAllText(_jalur), _opsiJson)
+                ?? throw new ProgresTidakDitemukanException("Data progres tidak dapat dibaca.");
+        }
+        catch (Exception e) when (e is IOException or JsonException)
+        {
+            throw new ProgresTidakDitemukanException("Format file progres JSON tidak valid.", e);
+        }
+    }
     public bool AdaData() => false;
     public void Hapus() { }
 }
