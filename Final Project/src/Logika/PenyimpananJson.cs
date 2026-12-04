@@ -2,10 +2,11 @@ using System.Text.Json;
 
 namespace Logika;
 
-public class PenyimpananJson : IPenyimpananProgres
+public class PenyimpananJson : IPenyimpananProgres, IDisposable
 {
     private readonly string _jalur;
     private readonly JsonSerializerOptions _opsiJson = new() { WriteIndented = true };
+    private bool _disposed;
 
     public string PathFile => _jalur;
 
@@ -29,6 +30,8 @@ public class PenyimpananJson : IPenyimpananProgres
 
     public void Simpan(ProgresBelajar progres)
     {
+        if (_disposed)
+            throw new ObjectDisposedException(nameof(PenyimpananJson));
         if (progres == null)
             throw new ArgumentNullException(nameof(progres));
 
@@ -37,6 +40,9 @@ public class PenyimpananJson : IPenyimpananProgres
 
     public ProgresBelajar Muat()
     {
+        if (_disposed)
+            throw new ObjectDisposedException(nameof(PenyimpananJson));
+
         if (!File.Exists(_jalur))
             throw new ProgresTidakDitemukanException($"File progres tidak ditemukan di '{_jalur}'.");
 
@@ -50,6 +56,25 @@ public class PenyimpananJson : IPenyimpananProgres
             throw new ProgresTidakDitemukanException("Format file progres JSON tidak valid.", e);
         }
     }
-    public bool AdaData() => false;
-    public void Hapus() { }
+
+    public bool AdaData()
+    {
+        if (_disposed)
+            throw new ObjectDisposedException(nameof(PenyimpananJson));
+        return File.Exists(_jalur);
+    }
+
+    public void Hapus()
+    {
+        if (_disposed)
+            throw new ObjectDisposedException(nameof(PenyimpananJson));
+        if (File.Exists(_jalur))
+            File.Delete(_jalur);
+    }
+
+    public void Dispose()
+    {
+        _disposed = true;
+        GC.SuppressFinalize(this);
+    }
 }
