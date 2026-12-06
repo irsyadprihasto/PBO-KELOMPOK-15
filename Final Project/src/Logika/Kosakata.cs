@@ -50,7 +50,7 @@ namespace Logika
 
         public bool PutarAudio()
         {
-            return false;
+            return AudioPemutar.Putar(PathAudio, Kata);
         }
 
         public override string ToString()

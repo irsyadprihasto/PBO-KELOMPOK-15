@@ -44,7 +44,7 @@ namespace Logika
 
         public override bool PutarAudio()
         {
-            return false;
+            return AudioPemutar.Putar(_pathAudio, _jawabanBenar);
         }
 
         public override bool PeriksaJawaban(string jawaban)
