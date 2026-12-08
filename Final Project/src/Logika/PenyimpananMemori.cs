@@ -1,13 +1,32 @@
 namespace Logika;
 
-/// <summary>
-/// KERANGKA (sudah disediakan): penyimpanan di memori, tanpa berkas. Hilang saat aplikasi ditutup.
-/// </summary>
-public class PenyimpananMemori : IPenyimpanan
+public class PenyimpananMemori : IPenyimpananProgres
 {
-    private readonly Dictionary<string, string> _data = new();
+    private ProgresBelajar? _dataProgres;
 
-    public string? Muat(string kunci) => _data.TryGetValue(kunci, out var nilai) ? nilai : null;
+    public PenyimpananMemori() : this(null)
+    {
+    }
 
-    public void Simpan(string kunci, string nilai) => _data[kunci] = nilai;
+    public PenyimpananMemori(ProgresBelajar? dataAwal)
+    {
+        _dataProgres = dataAwal;
+    }
+
+    public void Simpan(ProgresBelajar progres)
+    {
+        if (progres == null)
+            throw new ArgumentNullException(nameof(progres));
+        _dataProgres = progres;
+    }
+
+    public ProgresBelajar Muat()
+    {
+        return _dataProgres
+            ?? throw new ProgresTidakDitemukanException("Belum ada data progres tersimpan di memori.");
+    }
+
+    public bool AdaData() => _dataProgres != null;
+
+    public void Hapus() => _dataProgres = null;
 }
