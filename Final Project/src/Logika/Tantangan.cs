@@ -95,7 +95,10 @@ namespace Logika
 
         public virtual bool PutarAudio()
         {
-            return false;
+            if (KosakataTerkait != null)
+                return KosakataTerkait.PutarAudio();
+
+            return AudioPemutar.Putar(PathAudio, GetJawabanBenar());
         }
 
         public override string ToString() => $"[{Id}] {Pertanyaan} (Skor: {Skor})";
