@@ -34,11 +34,188 @@ yang cocok dengan kode.
 
 ```mermaid
 classDiagram
-    class Induk {
-        <<abstract>>
+    direction TB
+
+    class Kosakata {
+        -string _kata
+        -string _arti
+        +string Kata
+        +string Arti
+        +string? PathGambar
+        +string? PathAudio
+        +string? Fonetik
+        +Kosakata(kata, arti, pathGambar, pathAudio, fonetik)
+        +PutarAudio() bool
+        +ToString() string
     }
-    Induk <|-- TurunanA
-    Induk <|-- TurunanB
+
+    class LevelKuis {
+        -int _nomorLevel
+        -string _kelas
+        -string _namaTema
+        -List~Tantangan~ _daftarTantangan
+        +int NomorLevel
+        +string Kelas
+        +string NamaTema
+        +string DeskripsiSingkat
+        +bool SedangBerjalan
+        +bool SudahSelesai
+        +IReadOnlyList~Tantangan~ DaftarTantangan
+        +LevelKuis(nomorLevel, kelas, namaTema, deskripsiSingkat)
+        +TambahTantangan(tantangan) void
+        +MulaiLevel() void
+        +SelesaiLevel() void
+        +HitungSkorMaksimal() int
+        +ToString() string
+    }
+
+    class KatalogLevel {
+        -Dictionary~string, Kosakata~ _kosakata$
+        -Dictionary~string, List~LevelKuis~~ _data$
+        +IReadOnlyList~string~ DaftarKelas$
+        +IReadOnlyDictionary~string, Kosakata~ SemuaKosakata$
+        +GetDaftarLevel(kelas)$ IReadOnlyList~LevelKuis~
+        +GetLevel(kelas, nomorLevel)$ LevelKuis
+        +TotalButirSoal()$ int
+    }
+
+    class Tantangan {
+        <<abstract>>
+        #string id
+        #string pertanyaan
+        #int skor
+        #string penjelasan
+        +string Id
+        +string Pertanyaan
+        +int Skor
+        +string Penjelasan
+        +Kosakata? KosakataTerkait
+        +string? PathGambar
+        +string? PathAudio
+        +PeriksaJawaban(jawaban)* bool
+        +GetJawabanBenar()* string
+        +DapatkanPenjelasan() string
+        +PutarAudio() bool
+        +ToString() string
+    }
+
+    class PilihanGanda {
+        -List~string~ _pilihan
+        -string _jawabanBenar
+        +IReadOnlyList~string~ Pilihan
+        +string JawabanBenar
+        +PeriksaJawaban(jawaban) bool
+        +GetJawabanBenar() string
+        +ToString() string
+    }
+
+    class IsianKata {
+        -string _jawabanBenar
+        +string JawabanBenar
+        +string? PetunjukHuruf
+        +PeriksaJawaban(jawaban) bool
+        +GetJawabanBenar() string
+        +ToString() string
+    }
+
+    class TebakAudio {
+        -string _pathAudio
+        -string _jawabanBenar
+        -List~string~ _pilihan
+        +string? PathAudio
+        +string JawabanBenar
+        +IReadOnlyList~string~ Pilihan
+        +PutarAudio() bool
+        +PeriksaJawaban(jawaban) bool
+        +GetJawabanBenar() string
+        +ToString() string
+    }
+
+    class IPenyimpananProgres {
+        <<interface>>
+        +Simpan(progres) void
+        +Muat() ProgresBelajar
+        +AdaData() bool
+        +Hapus() void
+    }
+
+    class PenyimpananJson {
+        -string _jalur
+        -bool _disposed
+        +string PathFile
+        +Simpan(progres) void
+        +Muat() ProgresBelajar
+        +AdaData() bool
+        +Hapus() void
+        +Dispose() void
+    }
+
+    class PenyimpananMemori {
+        -ProgresBelajar? _dataProgres
+        +Simpan(progres) void
+        +Muat() ProgresBelajar
+        +AdaData() bool
+        +Hapus() void
+    }
+
+    class PengelolaProgres {
+        -IPenyimpananProgres _penyimpanan
+        +ProgresBelajar Progres
+        +bool DataSebelumnyaDitemukan
+        +PilihKelas(kelas) void
+        +PerbaruiProgres(tambahanSkor, jawabanBenar) void
+        +SelesaikanLevel(level, skorSesi, skorMaksimal, benar, salah) void
+        +SimpanProgres() void
+        +MuatProgres() void
+        +ResetProgres() void
+    }
+
+    class ProgresBelajar {
+        +string Kelas
+        +int Skor
+        +int JumlahBenar
+        +int JumlahSalah
+        +int LevelTerakhir
+        +Dictionary~string, int~ PersentaseTerbaikPerLevel
+        +List~RiwayatSesi~ Riwayat
+        +AturKelas(kelas) void
+        +PerbaruiSkor(tambahanSkor, benar) void
+        +CatatLevelSelesai(kelas, nomorLevel, namaTema, skorSesi, skorMaksimal, benar, salah) void
+        +AmbilPersentaseTerbaik(kelas, nomorLevel) int?
+        +AmbilBintangTerbaik(kelas, nomorLevel) int
+        +HitungLevelSelesaiDiKelas(kelas) int
+        +DapatkanRiwayatTerbaru() IReadOnlyList~RiwayatSesi~
+        +ResetProgres() void
+    }
+
+    class RiwayatSesi {
+        +string Kelas
+        +int NomorLevel
+        +string NamaTema
+        +int Skor
+        +int SkorMaksimal
+        +int Benar
+        +int Salah
+        +DateTime WaktuSelesai
+        +int Persentase
+        +int Bintang
+        +HitungBintang(persentase)$ int
+    }
+
+    Tantangan <|-- PilihanGanda
+    Tantangan <|-- IsianKata
+    Tantangan <|-- TebakAudio
+
+    LevelKuis *-- "0..*" Tantangan : komposisi
+    Tantangan o-- "0..1" Kosakata : kosakata terkait
+    KatalogLevel ..> Kosakata : membuat & menyimpan
+    KatalogLevel ..> LevelKuis : menyusun level
+
+    IPenyimpananProgres <|.. PenyimpananJson
+    IPenyimpananProgres <|.. PenyimpananMemori
+    PengelolaProgres --> IPenyimpananProgres : dependensi / DI
+    PengelolaProgres --> ProgresBelajar : mengelola
+    ProgresBelajar *-- "0..*" RiwayatSesi : komposisi
 ```
 
 Aplikasi VocaPlay menggunakan pemisahan antara proyek Logika dan proyek Aplikasi. Proyek Logika berisi kelas-kelas yang mengatur soal, kosakata, level latihan, serta progres belajar. Sementara itu, proyek Aplikasi menggunakan Windows Forms untuk menampilkan antarmuka dan menghubungkan interaksi pengguna dengan logika aplikasi.
