@@ -5,6 +5,17 @@ diubah dari hasil AI. Tulis "tidak memakai AI" bila memang tidak. Log yang jujur
 
 ## Anggota 1: Muhammad Irsyad Prihasto (akun GitHub: irsyadprihasto)
 
+### Penggunaan saat penyusunan ide & materi
+- **Prompt ringkas:** Membantu menyusun ide pembeda aplikasi pembelajaran kosakata SD kelas 1–3 (VocaPlay), merapikan penyusunan soal latihan (`PilihanGanda`, `IsianKata`, `TebakAudio`), serta meninjau kesesuaian rancangan OOP (K1–K7) di proposal.
+- **Bagian yang dipakai:** Struktur alur materi per kelas/level dan contoh kalimat pertanyaan serta penjelasan edukatif soal.
+- **Yang diubah:** Pertanyaan, pilihan jawaban, dan penjelasan disesuaikan kembali agar cocok untuk siswa SD kelas 1–3, sementara data wawancara dan persona disusun murni dari hasil wawancara narasumber (N1–N3).
+
+### Penggunaan saat pengembangan kode
+- **Prompt ringkas:** Membantu memperbaiki struktur proyek agar sesuai proposal dan pembagian tugas anggota (pemisahan proyek `Logika` murni dan `Aplikasi` Windows Forms, hierarki `Tantangan` beserta `PilihanGanda`, `IsianKata`, `TebakAudio`, `JawabanTidakValidException`, `FormBelajar`, kontrol UI Windows Forms, serta skrip bantu generator gambar PNG kosakata).
+- **Bagian yang dipakai:** Kerangka kelas `Tantangan`, `PilihanGanda`, `IsianKata`, `TebakAudio`, `JawabanTidakValidException`, `FormBelajar`, helper tema/kontrol UI, serta verifikasi kriteria K1–K7.
+- **Yang diubah:** Menyesuaikan pembagian kelas dan file sesuai tugas masing-masing anggota pada proposal, mengatur ukuran font isi minimal 14 pt untuk layar 1366×768, mengganti aset gambar/audio sesuai kebutuhan aplikasi, dan meninjau ulang seluruh alur kode agar siap dijelaskan saat ujian lisan.
+
+### Penggunaan saat dokumentasi & pengujian akhir
 - **Tujuan:** Memastikan pembagian tugas sesuai proposal, menambahkan komentar dokumentasi kriteria K1–K7 beserta nama class pada kode bagian Anggota 1, menelusuri alur pemanggilan audio/TTS, serta menyusun dokumentasi teknis untuk Laporan Akhir dan pengujian manual.
 - **Prompt (ringkas):**
   1. Meminta pengecekan pemerataan pembagian tugas kelompok dan penyesuaiannya dengan proposal.
