@@ -254,4 +254,4 @@ Isi dengan `selesai`, `sebagian`, atau `belum`.
 
 ## Yang belum selesai
 
-TULIS_DI_SINI (tulis "tidak ada" bila semuanya selesai)
+Bug tracking dan bug fixing
