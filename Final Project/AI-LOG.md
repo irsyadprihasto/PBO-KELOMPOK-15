@@ -29,6 +29,13 @@ diubah dari hasil AI. Tulis "tidak memakai AI" bila memang tidak. Log yang jujur
 
 ## Anggota 2
 
+1. Bagaimana cara menggunakan arsitektur GUI berikut untuk menambahkan form hasil?
+   - Yang dipakai: Kerangka kode untuk class FormHasil
+   - Yang diubah: -
+3. Format-format penyimpanan data pada C#
+   - Yang dipakai: Penggunaan `JsonSerializer` untuk menghasilkan representasi JSON dari class-class C#, dan sebaliknya
+   - Yang diubah: - (Ide dipakai untuk merangkai kode PenyimpananJson)
+
 ## Anggota 3 (akun GitHub: VijvikaNala)
 | No. | Prompt | Bagian yang Dipakai | Apa yang Diubah dari Hasil AI |
 |---|---|---|---|
