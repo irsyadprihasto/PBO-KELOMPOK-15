@@ -6,6 +6,7 @@
 ## Tautan
 
 - Paket rilis (GitHub Releases, zip yang dapat langsung dijalankan): https://github.com/irsyadprihasto/PBO-KELOMPOK-15/releases/tag/terbit
+- Comend rilis: .\terbit\Aplikasi.exe
 ## Kelompok
 
 | Nama | NRP | Akun GitHub |
