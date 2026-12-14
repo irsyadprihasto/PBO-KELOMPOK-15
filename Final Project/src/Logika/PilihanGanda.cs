@@ -5,18 +5,34 @@ using System.Linq;
 namespace Logika
 {
     /// <summary>
-    /// [K1][K2][K3][K5] Jenis tantangan pilihan ganda yang mewarisi Tantangan
-    /// dan menggunakan data Kosakata.
+    /// [K1 Enkapsulasi - Class: PilihanGanda]
+    /// [K2 Pewarisan - Class: PilihanGanda : Tantangan]
+    /// [K3 Polimorfisme - Class: PilihanGanda]
+    /// [K5 Exception - Class: JawabanTidakValidException]
+    /// [K7 Logika Murni - Class: PilihanGanda (proyek Logika)]
+    /// Jenis tantangan pilihan ganda yang mewarisi Tantangan dan menggunakan data Kosakata.
+    ///
+    /// Alur data:
+    /// - Dibuat di KatalogLevel dengan daftar opsi dan kunci jawaban.
+    /// - Ditampilkan di FormBelajar sebagai 4 tombol opsi (A, B, C, D).
     /// Bagian tugas: Muhammad Irsyad Prihasto (5025251185).
     /// </summary>
     public class PilihanGanda : Tantangan
     {
+        // [K1 Enkapsulasi - Class: PilihanGanda] Daftar pilihan dan kunci jawaban disimpan private readonly
+        // agar tidak bisa diubah sembarangan dari luar kelas.
         private readonly List<string> _pilihan;
         private readonly string _jawabanBenar;
 
+        // [K1 Enkapsulasi - Class: PilihanGanda] Ekspos daftar pilihan sebagai IReadOnlyList agar pemanggil (FormBelajar)
+        // hanya bisa membaca opsi tanpa bisa menambah/menghapus isi list.
         public IReadOnlyList<string> Pilihan => _pilihan.AsReadOnly();
         public string JawabanBenar => _jawabanBenar;
 
+        /// <summary>
+        /// [K2] Memanggil konstruktor induk Tantangan (: base(...)) lalu memvalidasi
+        /// minimal 2 opsi dan memastikan jawabanBenar ada di dalam daftar pilihan.
+        /// </summary>
         public PilihanGanda(string id, string pertanyaan, int skor, string penjelasan,
                             IEnumerable<string> pilihan, string jawabanBenar,
                             Kosakata? kosakataTerkait = null, string? pathGambar = null)
@@ -42,6 +58,11 @@ namespace Logika
                 throw new ArgumentException("Jawaban benar harus termasuk dalam daftar pilihan.", nameof(jawabanBenar));
         }
 
+        /// <summary>
+        /// [K3][K5] Override polimorfik dari Tantangan.PeriksaJawaban().
+        /// Melempar JawabanTidakValidException jika input kosong atau bukan bagian dari opsi,
+        /// lalu membandingkan jawaban secara case-insensitive.
+        /// </summary>
         public override bool PeriksaJawaban(string jawaban)
         {
             if (string.IsNullOrWhiteSpace(jawaban))
@@ -54,8 +75,14 @@ namespace Logika
             return string.Equals(bersih, _jawabanBenar, StringComparison.OrdinalIgnoreCase);
         }
 
+        /// <summary>
+        /// [K3] Override polimorfik untuk mengembalikan kunci jawaban pilihan ganda.
+        /// </summary>
         public override string GetJawabanBenar() => _jawabanBenar;
 
+        /// <summary>
+        /// [K3] Override ToString() dengan memanggil base.ToString() dan menambahkan jumlah pilihan.
+        /// </summary>
         public override string ToString() =>
             $"[PilihanGanda] {base.ToString()} ({_pilihan.Count} pilihan)";
     }

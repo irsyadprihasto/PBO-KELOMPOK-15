@@ -7,16 +7,28 @@ using Logika;
 namespace Aplikasi
 {
     /// <summary>
-    /// Layar latihan interaktif yang menampilkan soal dari LevelKuis secara polimorfik
-    /// (PilihanGanda, IsianKata, TebakAudio), validasi input dengan JawabanTidakValidException,
-    /// umpan balik edukatif, dan pemutaran audio pengucapan kosakata.
+    /// [K3 Polimorfisme - Class: Tantangan, PilihanGanda, IsianKata, TebakAudio]
+    /// [K5 Exception - Class: JawabanTidakValidException]
+    /// [K6 Event - Class: PengelolaProgres]
+    /// [K7 Pemisahan UI &amp; Logika - Class: FormBelajar (proyek Aplikasi) memanggil proyek Logika]
+    /// Layar latihan interaktif (GUI Windows Forms) yang menampilkan soal dari LevelKuis
+    /// secara polimorfik, melakukan validasi input dengan JawabanTidakValidException,
+    /// menampilkan umpan balik edukatif, dan memutar audio kosakata.
+    ///
+    /// Alur integrasi dengan modul lain:
+    /// - Menerima LevelKuis (berisi List&lt;Tantangan&gt; dari KatalogLevel) dan PengelolaProgres dari FormPilihLevel.
+    /// - Memanggil method polimorfik Tantangan.PeriksaJawaban(), GetJawabanBenar(), dan PutarAudio().
+    /// - Memperbarui skor &amp; menyelesaikan level melalui PengelolaProgres (memicu event SkorBerubah &amp; LevelSelesai).
+    /// - Mengirim hasil akhir sesi ke FormHasil.
     /// Bagian tugas: Muhammad Irsyad Prihasto (5025251185).
     /// </summary>
     public class FormBelajar : Form
     {
+        // [K1] Enkapsulasi: dependensi level dan pengelola progres disimpan private readonly.
         private readonly LevelKuis _level;
         private readonly PengelolaProgres _pengelolaProgres;
 
+        // State internal sesi kuis saat ini (indeks soal, skor sesi, jumlah benar/salah, status jawab).
         private int _indexSoal;
         private int _skorSesi;
         private int _benarSesi;
@@ -256,8 +268,17 @@ namespace Aplikasi
             _kanvas.Location = new Point(x, y);
         }
 
+        /// <summary>
+        /// Mengambil objek Tantangan aktif berdasarkan _indexSoal dari LevelKuis.DaftarTantangan.
+        /// </summary>
         private Tantangan SoalSekarang => _level.DaftarTantangan[_indexSoal];
 
+        /// <summary>
+        /// Memuat soal saat ini ke UI secara polimorfik:
+        /// - Mengatur indikator soal & progress bar.
+        /// - Menyesuaikan tampilan berdasarkan tipe turunan Tantangan (PilihanGanda, TebakAudio, IsianKata).
+        /// - Memutar audio kosakata otomatis.
+        /// </summary>
         private void MuatSoal()
         {
             _sudahDijawab = false;
@@ -376,6 +397,11 @@ namespace Aplikasi
             PeriksaJawabanPengguna(nilai ?? string.Empty, indeks);
         }
 
+        /// <summary>
+        /// Memeriksa jawaban siswa dengan memanggil method polimorfik Tantangan.PeriksaJawaban() [K3],
+        /// memperbarui progres ke PengelolaProgres [K6], serta menangkap JawabanTidakValidException [K5]
+        /// jika input kosong/tidak valid tanpa mengurangi kesempatan siswa.
+        /// </summary>
         private void PeriksaJawabanPengguna(string jawaban, int indeksDipilih = -1)
         {
             if (_sudahDijawab)
@@ -384,7 +410,7 @@ namespace Aplikasi
             try
             {
                 Tantangan soal = SoalSekarang;
-                // [K3] Pemanggilan method polimorfik PeriksaJawaban
+                // [K3 Polimorfisme - Class: Tantangan/PilihanGanda/IsianKata/TebakAudio] Pemanggilan method polimorfik PeriksaJawaban
                 bool benar = soal.PeriksaJawaban(jawaban);
 
                 _sudahDijawab = true;
@@ -414,7 +440,7 @@ namespace Aplikasi
             }
             catch (JawabanTidakValidException ex)
             {
-                // [K5] Validasi input: anak tidak kehilangan kesempatan jika belum mengisi jawaban valid.
+                // [K5 Exception - Class: JawabanTidakValidException] Validasi input: anak tidak kehilangan kesempatan jika belum mengisi jawaban valid.
                 MessageBox.Show(ex.Message, "Periksa Jawaban", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 if (_panelIsian.Visible)
                     _txtJawaban.Focus();
@@ -477,6 +503,10 @@ namespace Aplikasi
             _panelFeedback.Invalidate();
         }
 
+        /// <summary>
+        /// Berpindah ke soal berikutnya atau menyelesaikan level jika semua soal sudah dikerjakan,
+        /// lalu memanggil PengelolaProgres.SelesaikanLevel() [K6] dan membuka FormHasil.
+        /// </summary>
         private void LanjutSoalBerikutnya()
         {
             _indexSoal++;
@@ -489,7 +519,7 @@ namespace Aplikasi
             _barProgres.Nilai = 100;
             int skorMaks = _level.HitungSkorMaksimal();
 
-            // [K6] Simpan progres & picu event LevelSelesai
+            // [K6 Event - Class: PengelolaProgres] Simpan progres & picu event LevelSelesai
             _pengelolaProgres.SelesaikanLevel(_level, _skorSesi, skorMaks, _benarSesi, _salahSesi);
 
             Hide();

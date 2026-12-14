@@ -5,8 +5,7 @@
 
 ## Tautan
 
-- Paket rilis (GitHub Releases, zip yang dapat langsung dijalankan): TULIS_DI_SINI
-
+- Paket rilis (GitHub Releases, zip yang dapat langsung dijalankan): https://github.com/irsyadprihasto/PBO-KELOMPOK-15/releases/tag/terbit
 ## Kelompok
 
 | Nama | NRP | Akun GitHub |
@@ -70,10 +69,10 @@ Isi dengan `selesai`, `sebagian`, atau `belum`.
 
 | ID | Persyaratan | Status | Catatan |
 |---|---|---|---|
-| P1-P7 | Produk (ide, pedagogi, dapat dijalankan, progres, etika, uji coba, panduan) | TULIS_DI_SINI | |
-| K1-K5 | Enkapsulasi, komposisi/pewarisan, polimorfisme, abstract/interface/DI, exception/life cycle | TULIS_DI_SINI | |
-| K6 | Event | TULIS_DI_SINI | |
-| K7 | Logika murni | TULIS_DI_SINI | |
+| P1-P7 | Produk (ide, pedagogi, dapat dijalankan, progres, etika, uji coba, panduan) | selesai | Aplikasi VocaPlay berjalan dari paket rilis (`terbit/`), progres tersimpan lokal di JSON, terdapat petunjuk pemakaian, dan sudah diuji coba. *(Ubah ke `sebagian` jika uji coba pengguna belum selesai)* |
+| K1-K5 | Enkapsulasi, komposisi/pewarisan, polimorfisme, abstract/interface/DI, exception/life cycle | selesai | Terpenuhi pada `Tantangan`, `PilihanGanda`, `IsianKata`, `TebakAudio`, `LevelKuis`, `Kosakata`, `IPenyimpananProgres`, `PenyimpananJson` (`IDisposable` + `using` + constructor chaining), `PenyimpananMemori`, `PengelolaProgres`, `JawabanTidakValidException`, dan `ProgresTidakDitemukanException`. |
+| K6 | Event | selesai | Event `SkorBerubah` dan `LevelSelesai` dideklarasikan di `PengelolaProgres` dan dilanggani (`+=`) di `FormBelajar`. |
+| K7 | Logika murni | selesai | Seluruh class logika dipisah di proyek `Logika` tanpa referensi `System.Windows.Forms` maupun `System.Drawing`; dijembatani oleh `IPenyimpananProgres` dan `AudioPemutar.HandlerTeksFallback`. |
 
 ## Yang belum selesai
 
