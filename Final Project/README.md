@@ -254,4 +254,4 @@ Isi dengan `selesai`, `sebagian`, atau `belum`.
 
 ## Yang belum selesai
 
-Bug tracking dan bug fixing
+Bug tracking dengan uji coba aspek-aspek UI dan logika secara menyeluruh.
